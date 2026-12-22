@@ -38,5 +38,61 @@
     </noscript>
 
     <script type="module" src="js/app.js"></script>
+    <script>
+      if (location.hostname === 'amma-dishti.vercel.app' && !navigator.globalPrivacyControl) {
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        window.va('beforeSend', event => ({ ...event, url: location.origin + '/' }));
+        const script = document.createElement('script');
+        script.src = '/_vercel/insights/script.js';
+        document.head.append(script);
+      }
+    </script>
+    <script type="module">
+      // Configure the approved commercial hostname and public 320x50 banner URL together.
+      const unit = { host: '', src: '' };
+      const root = document.getElementById('app');
+      let choice;
+      function decorate() {
+        const home = root.querySelector('.methods');
+        const anchor = home || root.querySelector('.privacy');
+        if (!anchor || root.querySelector('[data-notice]') || navigator.globalPrivacyControl) return;
+        const box = document.createElement('aside');
+        box.dataset.notice = '';
+        box.style.cssText = 'margin:20px auto;text-align:center;color:#42625e;font:14px/1.55 system-ui,sans-serif';
+        const te = document.documentElement.lang === 'te';
+        if (location.hostname === 'amma-dishti.vercel.app') {
+          box.textContent = te ? 'సందర్శనల లెక్కకు కుకీలు లేని Vercel Analytics వాడుతున్నాం.' : 'We count visits with cookie-free Vercel Analytics.';
+          anchor.after(box);
+          return;
+        }
+        if (!home || !unit.host || location.hostname !== unit.host || location.hostname.endsWith('.vercel.app') ||
+            !unit.src.startsWith('https://') || choice === false || !navigator.onLine || home.clientWidth < 320) return;
+        home.after(box);
+        function display() {
+          const frame = document.createElement('iframe');
+          frame.title = 'Advertisement';
+          frame.width = 320;
+          frame.height = 50;
+          frame.style.cssText = 'border:0;display:block;margin:6px auto';
+          frame.sandbox = 'allow-scripts allow-popups allow-popups-to-escape-sandbox';
+          frame.referrerPolicy = 'origin';
+          frame.src = unit.src;
+          box.replaceChildren(te ? 'ప్రకటన' : 'Advertisement', frame);
+        }
+        if (choice) return display();
+        box.textContent = te ? 'ప్రకటన చూడాలా? Adsterra మీ IP, బ్రౌజర్ వివరాలు పొందవచ్చు, కుకీలు వాడవచ్చు.' : 'Show an ad? Adsterra may receive your IP and browser details and use cookies.';
+        box.append(document.createElement('br'));
+        for (const yes of [true, false]) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.style.cssText = 'padding:10px 16px;margin:6px;border:1px solid #0f7c77;border-radius:20px;color:#095953;background:white;min-height:44px';
+          button.textContent = yes ? (te ? 'సరే' : 'Allow') : (te ? 'వద్దు' : 'No thanks');
+          button.onclick = () => { choice = yes; if (yes) display(); else box.remove(); };
+          box.append(button);
+        }
+      }
+      new MutationObserver(decorate).observe(root, { childList: true });
+      decorate();
+    </script>
   </body>
 </html>
