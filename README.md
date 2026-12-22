@@ -8,7 +8,7 @@ how you want the *dishti* (evil-eye removal) done, and the app walks you through
 On screen, **Amma, with the uploaded photo as her face,** moves the item around you with her own hand, while a warm
 background voice plays and the counts ring out: *ఒకటి, రెండు, మూడు*.
 
-Everything runs in the browser. **The photo and Amma's recordings never leave the phone.** There is no server, no login and no tracking.
+Everything runs in the browser. **The photo and Amma's recordings never leave the phone.** No login is required. The original Vercel site counts visits with cookie-free Vercel Web Analytics.
 **No AI or robot voices are used anywhere.** Only real human recordings play.
 
 | Home | Amma's photo | Checklist | Ritual | Done |
@@ -455,7 +455,8 @@ the bell's level is `0.2 * strength` in `ring()`.
 - The microphone is used only while 🎙 Record is active on the *Amma's voice* screen.
 - "Erase everything" in Settings deletes the photo, Amma's recordings and all settings from the phone.
 - No AI or text-to-speech voices. Only real recordings are played.
-- The only external requests are Google Fonts and your own Vercel domain.
+- The original site loads Google Fonts and uses Vercel Web Analytics. It reports the root URL without route names or query strings. The app skips analytics if Global Privacy Control is enabled. No photo, voice recording or custom name is sent to analytics.
+- Advertising is disabled on Vercel. The optional home banner requires a separately approved commercial host and a public 320×50 placement URL. When configured, the app asks before loading the sandboxed frame, isolates it from local storage and removes it on navigation. The choice lasts for the current page session.
 - Every method shows safety notes. The coconut method tells you to **circle it unlit** and light it only once it rests on the plate.
 
 ---
